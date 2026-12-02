@@ -1,36 +1,17 @@
 services:
-
   db:
-    image: postgres:16
-    container_name: db
+    image: postgres:13
     restart: always
+    privileged: true
     shm_size: 128mb
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: 9mREsvXDs9Gk89Ef       # замени на что-то посложнее!
-      POSTGRES_DB: db
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: 9mREsvXDs9Gk89Ef
+      POSTGRES_DB: app
     ports:
-      - "217.25.88.206:5432:5432"      # доступ к БД с локального ПК
+      - "217.25.88.206:5432:5432"
     volumes:
-      - pg_data:/var/lib/postgresql/data   # персистентное хранение данных
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d db"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  adminer:
-    image: adminer:latest
-    container_name: adminer
-    restart: always
-    ports:
-      - "217.25.88.206:8080:8080"      # веб-интерфейс админки
-    environment:
-      ADMINER_DEFAULT_SERVER: db       # чтобы не вводить хост вручную
-    depends_on:
-      db:
-        condition: service_healthy
-
+      - pg_data:/var/lib/postgresql/data
 volumes:
   pg_data:
     driver: local
